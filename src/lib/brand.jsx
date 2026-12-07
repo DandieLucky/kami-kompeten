@@ -1,12 +1,18 @@
 // Brand asset helpers — logo asli KAMI KOMPETEN (public/logo-*.png)
 const BASE = import.meta.env.BASE_URL || '/';
+const SIZES = [32, 64, 128, 180, 256, 512];
 
-export const logoSrc = (size = 128) => `${BASE}logo-${size}.png`;
+export const logoSrc = (size = 128) => {
+  // pakai berkas terdekat >= 2x ukuran tampil → tajam di layar retina
+  const need = size * 2;
+  const pick = SIZES.find(s => s >= need) ?? SIZES[SIZES.length - 1];
+  return `${BASE}logo-${pick}.png`;
+};
 
 export function Logo({ size = 40, className = '', style }) {
   return (
     <img
-      src={logoSrc(size >= 180 ? 180 : size >= 128 ? 128 : size >= 64 ? 64 : 32)}
+      src={logoSrc(size)}
       width={size}
       height={size}
       alt="Logo KAMI KOMPETEN"
